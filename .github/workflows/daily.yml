@@ -34,7 +34,7 @@ jobs:
             mode: tag
           - fork: lbssousa/umbriel
             upstream: noctalia-dev/umbriel
-            mode: main
+            mode: tag
     steps:
       - uses: actions/checkout@v6
 

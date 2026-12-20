@@ -9,7 +9,7 @@ patches de lbssousa já incluídos. O CI compila tudo e publica no Cachix
 |---|---|---|
 | `noctalia` | [lbssousa/noctalia](https://github.com/lbssousa/noctalia), branch `nix-config` | releases (`v*`) |
 | `noctalia-greeter` | [lbssousa/noctalia-greeter](https://github.com/lbssousa/noctalia-greeter), branch `nix-config` | releases (`v*`) |
-| `umbriel`, `xdg-desktop-portal-umbriel` | [lbssousa/umbriel](https://github.com/lbssousa/umbriel), branch `nix-config` | `main` |
+| `umbriel`, `xdg-desktop-portal-umbriel` | [lbssousa/umbriel](https://github.com/lbssousa/umbriel), branch `nix-config` | releases (`v*`) |
 | `luciole` | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) | `main` |
 | `noctalia-secret-prompts` | [lbssousa/noctalia-secret-prompts](https://github.com/lbssousa/noctalia-secret-prompts) | `main` |
 
@@ -35,7 +35,8 @@ O cache: `https://lbssousa-noctalia.cachix.org`, chave
 ## Atualização diária (`.github/workflows/daily.yml`)
 
 1. **sync-forks** (`scripts/sync-fork.sh`): rebaseia o `nix-config` de cada
-   fork sobre a release mais nova (ou o `main`) do upstream.
+   fork sobre a release mais nova do upstream (o script também aceita o
+   `main` como base).
    - Com sucesso: guarda o estado anterior em `nix-config-<base>` e faz o push.
    - Com conflito: não toca no branch e abre uma issue aqui.
 2. **update**: roda `nix flake update`, `nix build .#all` e `nix flake check`,
