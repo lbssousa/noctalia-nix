@@ -40,6 +40,14 @@
       url = "github:lbssousa/noctalia-secret-prompts";
       flake = false;
     };
+
+    # Pollen Desktop, o sucessor da Noctalia: um monorepo que já traz o
+    # Umbriel, o portal e o Luciole. Sem patches; fica ao lado da família
+    # Noctalia até a troca (overlays.pollen, packages.pollen-all).
+    pollen = {
+      url = "github:noctalia-dev/pollen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -51,6 +59,7 @@
       umbriel,
       luciole,
       noctalia-secret-prompts,
+      pollen,
       ...
     }:
     let
@@ -70,6 +79,25 @@
           luciole = luciole.packages.${system}.default;
           noctalia-secret-prompts = pkgs.callPackage "${noctalia-secret-prompts}/nix/package.nix" { };
         };
+
+      # Com os nomes do upstream: umbriel, xdg-desktop-portal-umbriel e luciole
+      # são os do monorepo e, no overlay, substituem os de packagesFor.
+      pollenFor =
+        pkgs:
+        let
+          upstream = pollen.packages.${pkgs.stdenv.hostPlatform.system};
+        in
+        upstream
+        // {
+          # A tela de bloqueio usa a pilha PAM que o nix-config-noctalia já
+          # mantém para isso (security/pam-policy.nix), e não a "login".
+          pollen-greeter = upstream.pollen-greeter.overrideAttrs (old: {
+            mesonFlags = old.mesonFlags ++ [ "-Dpam_service=noctalia-lock" ];
+          });
+          pinentry-pollen = upstream.pinentry-pollen.override {
+            terminalPinentry = pkgs.pinentry-curses;
+          };
+        };
     in
     {
       # Os pacotes vêm deste flake (do nixpkgs dele), não do conjunto de quem
@@ -78,15 +106,29 @@
       overlays.default =
         final: _prev: packagesFor nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system};
 
+      # Aplicado depois do default, troca a família Noctalia pela do Pollen.
+      overlays.pollen =
+        final: _prev: pollenFor nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system};
+
       packages = forEachSystem (
         pkgs:
         let
           pkgs' = packagesFor pkgs;
+          pollen' = pollenFor pkgs;
         in
         pkgs'
+        # pollen-umbriel, pollen-luciole...: o prefixo evita a colisão de nomes.
+        // nixpkgs.lib.mapAttrs' (
+          name:
+          nixpkgs.lib.nameValuePair (if nixpkgs.lib.hasInfix "pollen" name then name else "pollen-${name}")
+        ) pollen'
         // {
           all = pkgs.linkFarm "noctalia-nix-all" (
             nixpkgs.lib.mapAttrsToList (name: path: { inherit name path; }) pkgs'
+          );
+          # À parte do "all": uma quebra no Pollen não segura a Noctalia.
+          pollen-all = pkgs.linkFarm "noctalia-nix-pollen-all" (
+            nixpkgs.lib.mapAttrsToList (name: path: { inherit name path; }) pollen'
           );
           default = self.packages.${pkgs.stdenv.hostPlatform.system}.all;
         }

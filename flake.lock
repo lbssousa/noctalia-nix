@@ -94,6 +94,26 @@
         "type": "github"
       }
     },
+    "pollen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798842518,
+        "narHash": "sha256-0/hdy+SUGtxBJ3gcRB8X3C1CH3z+eR1mycUD9cr1tkM=",
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "rev": "9eb1a0bcc6606162fe9230592fecb72367966f66",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "luciole": "luciole",
@@ -101,6 +121,7 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "noctalia-secret-prompts": "noctalia-secret-prompts",
+        "pollen": "pollen",
         "umbriel": "umbriel"
       }
     },

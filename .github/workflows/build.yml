@@ -15,6 +15,11 @@ permissions:
 
 jobs:
   build:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [all, pollen-all]
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -38,6 +43,7 @@ jobs:
       - name: Formatting
         run: nix fmt -- --ci
 
-      - run: nix build .#all -L --no-link
+      - run: nix build .#${{ matrix.target }} -L --no-link
 
-      - run: nix flake check -L
+      - if: matrix.target == 'all'
+        run: nix flake check -L
