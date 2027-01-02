@@ -12,7 +12,7 @@ patches de lbssousa já incluídos. O CI compila tudo e publica no Cachix
 | `umbriel`, `xdg-desktop-portal-umbriel` | [lbssousa/umbriel](https://github.com/lbssousa/umbriel), branch `nix-config` | releases (`v*`) |
 | `luciole` | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) | `main` |
 | `noctalia-secret-prompts` | [lbssousa/noctalia-secret-prompts](https://github.com/lbssousa/noctalia-secret-prompts) | `main` |
-| Pollen Desktop (`pollen-*`, `pinentry-pollen`) | [noctalia-dev/pollen](https://github.com/noctalia-dev/pollen) | `main` |
+| Pollen Desktop (`pollen-*`, `pinentry-pollen`) | [lbssousa/pollen](https://github.com/lbssousa/pollen), branch `nix-config` | `main` (ainda sem releases) |
 
 Os patches são commits nos branches `nix-config` dos forks, um por patch.
 Antes de cada rebase, o estado anterior fica numa tag `nix-config-<base>`.
@@ -35,9 +35,10 @@ O sucessor da Noctalia é publicado no mesmo Cachix, ao lado da família atual.
 Nos `packages`, o Umbriel, o portal e o Luciole do monorepo levam o prefixo
 `pollen-` (`pollen-umbriel`...); `pollen-all` reúne todos. Para trocar a família
 num host, aplique `overlays.pollen` depois do `default`: lá os nomes são os do
-upstream. Os patches dos forks **não** foram portados para o Pollen; há só duas
-mudanças de compilação: a tela de bloqueio usa o serviço PAM `noctalia-lock` e o
-pinentry cai no `pinentry-curses` sem sessão gráfica.
+upstream. Dos patches dos outros forks, só a regra
+`default_windowed_fullscreen` já foi portada para o `lbssousa/pollen`. Na
+compilação há duas mudanças: a tela de bloqueio usa o serviço PAM
+`noctalia-lock` e o pinentry cai no `pinentry-curses` sem sessão gráfica.
 
 O cache: `https://lbssousa-noctalia.cachix.org`, chave
 `lbssousa-noctalia.cachix.org-1:pzuER80zi7qmrqjkVy/2sifDJogy+QR9F9z/p4CBjF4=`
@@ -80,5 +81,5 @@ Depois, rode o workflow **daily** manualmente (Actions › daily › Run workflo
 
 - `CACHIX_AUTH_TOKEN`: token de escrita do Cachix lbssousa-noctalia.
 - `FORKS_TOKEN`: PAT fine-grained com *Contents: read and write* em
-  `lbssousa/noctalia`, `lbssousa/noctalia-greeter` e `lbssousa/umbriel` (push
-  do rebase) e em `lbssousa/nix-config-noctalia` (o `repository_dispatch`).
+  `lbssousa/noctalia`, `lbssousa/noctalia-greeter`, `lbssousa/umbriel` e
+  `lbssousa/pollen` (push do rebase) e em `lbssousa/nix-config-noctalia` (o `repository_dispatch`).

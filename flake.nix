@@ -42,10 +42,12 @@
     };
 
     # Pollen Desktop, o sucessor da Noctalia: um monorepo que já traz o
-    # Umbriel, o portal e o Luciole. Sem patches; fica ao lado da família
-    # Noctalia até a troca (overlays.pollen, packages.pollen-all).
+    # Umbriel, o portal e o Luciole. O fork recebe no branch nix-config os
+    # patches portados da família Noctalia, rebaseados sobre o main do upstream
+    # (ainda sem releases). Fica ao lado dela até a troca (overlays.pollen,
+    # packages.pollen-all).
     pollen = {
-      url = "github:noctalia-dev/pollen";
+      url = "github:lbssousa/pollen/nix-config";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -107,8 +109,17 @@
         final: _prev: packagesFor nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system};
 
       # Aplicado depois do default, troca a família Noctalia pela do Pollen.
+      # Os nomes dos pacotes vêm do input, por isso o sistema sai do prev (pelo
+      # final seria recursão infinita) e os que o Pollen não atende ficam de
+      # fora (o pkgsi686Linux dos hosts também recebe os overlays).
       overlays.pollen =
-        final: _prev: pollenFor nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system};
+        _final: prev:
+        let
+          inherit (prev.stdenv.hostPlatform) system;
+        in
+        nixpkgs.lib.optionalAttrs (pollen.packages ? ${system}) (
+          pollenFor nixpkgs.legacyPackages.${system}
+        );
 
       packages = forEachSystem (
         pkgs:

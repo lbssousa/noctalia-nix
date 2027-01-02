@@ -101,15 +101,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798842518,
-        "narHash": "sha256-0/hdy+SUGtxBJ3gcRB8X3C1CH3z+eR1mycUD9cr1tkM=",
-        "owner": "noctalia-dev",
+        "lastModified": 1798853402,
+        "narHash": "sha256-+vLAYxk5rYDIWhyli8Jwv7HmL9xUNVvMrySkiV1Jp4o=",
+        "owner": "lbssousa",
         "repo": "pollen",
-        "rev": "9eb1a0bcc6606162fe9230592fecb72367966f66",
+        "rev": "1633119790f9c72705d5327dcb36fd073ebba2dc",
         "type": "github"
       },
       "original": {
-        "owner": "noctalia-dev",
+        "owner": "lbssousa",
+        "ref": "nix-config",
         "repo": "pollen",
         "type": "github"
       }

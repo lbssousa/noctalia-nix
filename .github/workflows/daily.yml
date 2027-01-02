@@ -35,6 +35,10 @@ jobs:
           - fork: lbssousa/umbriel
             upstream: noctalia-dev/umbriel
             mode: tag
+          # No release yet: follow main.
+          - fork: lbssousa/pollen
+            upstream: noctalia-dev/pollen
+            mode: main
     steps:
       - uses: actions/checkout@v6
 

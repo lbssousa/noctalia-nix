@@ -97,10 +97,13 @@ if [[ ${DRY_RUN:-0} == 1 ]]; then
   log "dry run: would tag $archive and push $branch ($old_head -> $(git rev-parse HEAD))"
   exit 0
 fi
-if ! git ls-remote --exit-code --tags origin "refs/tags/$archive" >/dev/null; then
+# Without patches of its own the old state is an upstream commit: no tag needed.
+previous="tag \`$archive\`"
+[[ $old_head != "$base" ]] || previous="upstream \`$base_name\`, no patches"
+if [[ $old_head != "$base" ]] && ! git ls-remote --exit-code --tags origin "refs/tags/$archive" >/dev/null; then
   git tag -a -m "nix-config patches over $base_name (before the rebase onto $target_name)" "$archive" "$old_head"
   git push -q origin "refs/tags/$archive"
 fi
 git push -q --force-with-lease="$branch:$old_head" origin "$branch"
-echo "Rebased \`$fork\` \`$branch\` onto \`$target_name\` (previous state: tag \`$archive\`)." >"$report"
+echo "Rebased \`$fork\` \`$branch\` onto \`$target_name\` (previous state: $previous)." >"$report"
 log "rebased onto $target_name and pushed"
